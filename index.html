@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Government Services Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6e6e6;
+        }
+
+        .chatbot {
+            width: 380px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            padding: 15px;
+        }
+
+        h3 {
+            text-align: center;
+        }
+
+        .chatbox {
+            height: 300px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+
+        .bot {
+            color: green;
+            margin: 5px 0;
+        }
+
+        .user {
+            color: blue;
+            text-align: right;
+            margin: 5px 0;
+        }
+
+        input {
+            width: 75%;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chatbot">
+    <h3>Government Services Chatbot</h3>
+
+    <div class="chatbox" id="chatbox"></div>
+
+    <input type="text" id="userInput" placeholder="Type your answer here...">
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+    let chatbox = document.getElementById("chatbox");
+
+    // Bot starts conversation automatically
+    window.onload = function() {
+        chatbox.innerHTML += "<div class='bot'><b>Bot:</b> Hello! I am a Government Services Chatbot.</div>";
+        chatbox.innerHTML += "<div class='bot'><b>Bot:</b> How can I help you today?</div>";
+        chatbox.innerHTML += "<div class='bot'><b>Bot:</b> You can ask about Aadhaar, Ration Card, Pension, or Government Schemes.</div>";
+    };
+
+    function sendMessage() {
+        let userInput = document.getElementById("userInput").value;
+        if (userInput === "") return;
+
+        chatbox.innerHTML += "<div class='user'><b>You:</b> " + userInput + "</div>";
+
+        let msg = userInput.toLowerCase();
+        let reply = "Please visit the nearest government office for more information.";
+
+        if (msg.includes("aadhaar")) {
+            reply = "Aadhaar card requires ID proof, address proof, and biometric details.";
+        } 
+        else if (msg.includes("ration")) {
+            reply = "Ration card requires income certificate, address proof, and family details.";
+        } 
+        else if (msg.includes("pension")) {
+            reply = "Pension schemes are available for senior citizens and eligible citizens.";
+        } 
+        else if (msg.includes("scheme")) {
+            reply = "Government schemes provide financial and social benefits to citizens.";
+        } 
+        else if (msg.includes("hello") || msg.includes("hi")) {
+            reply = "Hello! Please tell me which government service you want to know about.";
+        }
+
+        chatbox.innerHTML += "<div class='bot'><b>Bot:</b> " + reply + "</div>";
+        document.getElementById("userInput").value = "";
+        chatbox.scrollTop = chatbox.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
